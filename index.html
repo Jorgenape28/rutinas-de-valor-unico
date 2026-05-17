@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Cartas en Mesa · Cards on the Table</title>
+<meta name="description" content="Juego de cartas para noches de bar. Rompe hielo, conecta, juega. Bilingüe ES/EN.">
+<meta name="theme-color" content="#0a0a0f">
+
+<!-- Open Graph (para que se vea bonito cuando se comparte el link) -->
+<meta property="og:title" content="Cartas en Mesa">
+<meta property="og:description" content="Juego de cartas para noches de bar. Rompe hielo, conecta, juega.">
+<meta property="og:type" content="website">
+
+<!-- Favicon e ícono para pantalla de inicio (SVG inline = todo en un archivo) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0f'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' font-style='italic' font-weight='900' text-anchor='middle' fill='%23e85a7a'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a0a0f'/%3E%3Ctext x='90' y='122' font-family='Georgia,serif' font-size='105' font-style='italic' font-weight='900' text-anchor='middle' fill='%23e85a7a'%3EC%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  :root {
+    --bg: #0a0a0f;
+    --bg-2: #14141c;
+    --ink: #f5f1e8;
+    --gold: #d4a574;
+    --rose: #e85a7a;
+    --ember: #ff6b3d;
+    --plum: #6b4d8a;
+    --muted: #8a8392;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    position: relative;
+    user-select: none;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 10%, rgba(232, 90, 122, 0.15), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(212, 165, 116, 0.12), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(107, 77, 138, 0.08), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+  }
+
+  .lang-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 165, 116, 0.2);
+    border-radius: 100px;
+    padding: 3px;
+    backdrop-filter: blur(10px);
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  .header {
+    text-align: center;
+    padding: 4px 0 12px;
+    flex-shrink: 0;
+  }
+
+  .header .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 30px;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .header h1 .accent {
+    color: var(--rose);
+  }
+
+  .card-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 0;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    max-height: 580px;
+    background: linear-gradient(160deg, #1a1825 0%, #15131e 100%);
+    border-radius: 24px;
+    border: 1px solid rgba(212, 165, 116, 0.2);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: 
+      0 30px 60px -20px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+      0 1px 0 rgba(255, 255, 255, 0.05) inset;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+    overflow: hidden;
+  }
+
+  .card.swipe-out-left {
+    transform: translateX(-120%) rotate(-8deg);
+    opacity: 0;
+  }
+
+  .card.swipe-out-right {
+    transform: translateX(120%) rotate(8deg);
+    opacity: 0;
+  }
+
+  .card.swipe-in {
+    animation: swipeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes swipeIn {
+    from { transform: translateY(20px) scale(0.96); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-top: 1px solid rgba(212, 165, 116, 0.3);
+    border-right: 1px solid rgba(212, 165, 116, 0.3);
+    border-top-right-radius: 16px;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+    border-left: 1px solid rgba(212, 165, 116, 0.3);
+    border-bottom-left-radius: 16px;
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-number {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .card-type {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 100px;
+  }
+
+  .type-icebreaker { background: rgba(212, 165, 116, 0.15); color: var(--gold); }
+  .type-personal { background: rgba(107, 77, 138, 0.25); color: #b896d4; }
+  .type-juego { background: rgba(232, 90, 122, 0.18); color: var(--rose); }
+  .type-kino { background: rgba(255, 107, 61, 0.18); color: var(--ember); }
+  .type-penitencia { background: linear-gradient(135deg, rgba(232, 90, 122, 0.25), rgba(255, 107, 61, 0.25)); color: var(--ember); }
+  .type-extra { background: rgba(245, 241, 232, 0.1); color: var(--ink); }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 36px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .card-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+
+  .card-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
+  }
+
+  .card-body::-webkit-scrollbar { width: 3px; }
+  .card-body::-webkit-scrollbar-track { background: transparent; }
+  .card-body::-webkit-scrollbar-thumb { background: rgba(212, 165, 116, 0.3); border-radius: 10px; }
+
+  .opener {
+    background: rgba(232, 90, 122, 0.08);
+    border-left: 3px solid var(--rose);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .opener::before {
+    content: '— ';
+    color: var(--rose);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 16px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(212, 165, 116, 0.3), transparent);
+  }
+
+  /* Niveles de penitencias */
+  .level-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .level-label .dot-level {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .level-label.level-1 { color: var(--gold); }
+  .level-label.level-1 .dot-level { background: var(--gold); box-shadow: 0 0 8px rgba(212, 165, 116, 0.6); }
+  .level-label.level-2 { color: var(--rose); }
+  .level-label.level-2 .dot-level { background: var(--rose); box-shadow: 0 0 8px rgba(232, 90, 122, 0.6); }
+  .level-label.level-3 { color: var(--ember); }
+  .level-label.level-3 .dot-level { background: var(--ember); box-shadow: 0 0 10px rgba(255, 107, 61, 0.8); }
+
+  .level-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, currentColor, transparent);
+    opacity: 0.4;
+  }
+
+  .step {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.45;
+    display: flex;
+    gap: 12px;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--rose);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .step-text strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .picante {
+    background: linear-gradient(135deg, rgba(255, 107, 61, 0.15), rgba(232, 90, 122, 0.1));
+    border: 1px solid rgba(255, 107, 61, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 16px;
+  }
+
+  .picante-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--ember);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .picante-text {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .tip {
+    background: rgba(107, 77, 138, 0.12);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #c4b5d4;
+  }
+
+  .tip::before {
+    content: attr(data-label) ' · ';
+    font-weight: 800;
+    color: #b896d4;
+    letter-spacing: 0.15em;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .option {
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .option strong {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Penitencias por nivel - colores distintos */
+  .option.lvl-1 { border-left-color: var(--gold); }
+  .option.lvl-1 strong { color: var(--gold); }
+
+  .option.lvl-2 { border-left-color: var(--rose); background: rgba(232, 90, 122, 0.06); }
+  .option.lvl-2 strong { color: var(--rose); }
+
+  .option.lvl-3 { border-left-color: var(--ember); background: rgba(255, 107, 61, 0.07); }
+  .option.lvl-3 strong { color: var(--ember); }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0 8px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .nav-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .nav-btn:active {
+    transform: scale(0.92);
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .progress {
+    flex: 1;
+    text-align: center;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(245, 241, 232, 0.2);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: var(--rose);
+    width: 22px;
+    border-radius: 10px;
+  }
+
+  .progress-text {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+
+  @media (max-height: 700px) {
+    .card-title { font-size: 30px; }
+    .header h1 { font-size: 24px; }
+    .opener { font-size: 16px; padding: 12px 14px; }
+    .step { font-size: 15px; }
+  }
+
+  @media (min-width: 500px) {
+    .card-title { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-bar">
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="mainTitle"></h1>
+  </header>
+
+  <div class="card-stage" id="stage"></div>
+
+  <div class="controls">
+    <button class="nav-btn" id="prevBtn">‹</button>
+    <div class="progress">
+      <div class="progress-dots" id="dots"></div>
+      <div class="progress-text" id="progressText"></div>
+    </div>
+    <button class="nav-btn" id="nextBtn">›</button>
+  </div>
+
+</div>
+
+<script>
+const i18n = {
+  es: {
+    eyebrow: 'El juego de esta noche',
+    title: 'Cartas <span class="accent">en mesa</span>',
+    tipLabel: 'TIP',
+    picanteLabel: '🔥 Picante',
+    level1: 'Nivel suave',
+    level2: 'Nivel medio',
+    level3: 'Nivel atrevido'
+  },
+  en: {
+    eyebrow: "Tonight's game",
+    title: 'Cards <span class="accent">on the table</span>',
+    tipLabel: 'TIP',
+    picanteLabel: '🔥 Spice',
+    level1: 'Soft level',
+    level2: 'Medium level',
+    level3: 'Bold level'
+  }
+};
+
+const cards = [
+  {
+    type: 'icebreaker',
+    es: {
+      typeLabel: 'Apertura',
+      title: 'Mejores Amigas',
+      subtitle: 'Para arrancar. Las pone a ellas en el centro.',
+      opener: 'Chicas, ¿les han hecho el test de mejores amigas? A ver… ¿qué shampoo usan?',
+      steps: [
+        { n: '1', text: '<strong>Si se miran antes de responder:</strong> "Ahí está, las mejores amigas se miran antes de hablar, es telepatía."' },
+        { n: '2', text: '<strong>Si no se miran:</strong> "Uy, son malas amigas. ¿Quién le quitó el novio a quién?" (en broma)' },
+        { n: '3', text: 'Sigue con 2-3 preguntas más: trago favorito, última serie que vieron juntas, qué piensan del otro cuando no está.' }
+      ],
+      picante: 'La pregunta final asesina: "Si tuvieran que describir a la otra con UNA red flag, ¿cuál sería?" — oro puro.',
+      tip: 'No expliques el test, sigue negueando con humor. Esta carta es para romper hielo en grupo.'
+    },
+    en: {
+      typeLabel: 'Opener',
+      title: 'Best Friends',
+      subtitle: 'To kick things off. Puts them at the center.',
+      opener: "Girls, has anyone ever given you the best friends test? Let's see… what shampoo do you use?",
+      steps: [
+        { n: '1', text: '<strong>If they glance at each other before answering:</strong> "There it is, best friends always look at each other first, it\'s telepathy."' },
+        { n: '2', text: '<strong>If they don\'t look:</strong> "Oh no, you two are terrible friends. Who stole whose boyfriend?" (playfully)' },
+        { n: '3', text: "Follow up with 2-3 more questions: favorite drink, last show they binged together, what they think of the other when she's not around." }
+      ],
+      picante: 'The killer final question: "If you had to describe each other with ONE red flag, what would it be?" — pure gold.',
+      tip: "Don't explain the test, keep teasing them with humor. This card is for breaking the group ice."
+    }
+  },
+  {
+    type: 'personal',
+    es: {
+      typeLabel: 'Conexión',
+      title: 'Los Colores',
+      subtitle: 'Personaliza. Las hace sentir vistas.',
+      opener: 'Espera… ¿por qué te pusiste eso hoy? ¿Sabías que el color que eliges dice tu estado de ánimo?',
+      sectionLabel: 'Lectura por color',
+      options: [
+        { k: 'Negro', v: 'Elegante, misteriosa. Detrás hay una persona apasionada que no muestra a cualquiera.' },
+        { k: 'Blanco', v: 'Pureza, optimismo. Mente clara, vibra ligera.' },
+        { k: 'Rojo', v: 'Apasionada, intensa. Energía vital, quiere emociones fuertes.' },
+        { k: 'Azul', v: 'Serena, sincera, leal. Autocontrol — como el mar profundo.' },
+        { k: 'Verde', v: 'Sabe lo que quiere, equilibrada. Algo tradicional y un toque celosa.' },
+        { k: 'Amarillo', v: 'Creativa, divertida, inteligente. Estimula el ánimo.' },
+        { k: 'Naranja', v: 'Aventurera, cálida, con confianza. Pura estimulación.' },
+        { k: 'Gris', v: 'Estable, tenaz, creativa. Color de gente exitosa.' },
+        { k: 'Morado / Violeta', v: 'Mágica, ambiciosa, independiente. Algo misteriosa.' }
+      ],
+      picante: 'Después de leer su color, dile: "Ahora tu color favorito… ah, ese. Ese dice algo distinto de la persona que aparentas. ¿Quieres saber qué? Te aviso que es honesto." Genera intriga, ella misma pide más.',
+      tip: 'No recites. Usa sentido común y cierra siempre con "¿voy bien o me lo estoy inventando?" — las invita a hablar de ellas.'
+    },
+    en: {
+      typeLabel: 'Connection',
+      title: 'The Colors',
+      subtitle: 'Personalize. Makes them feel seen.',
+      opener: 'Wait… why did you wear that today? Did you know the color you choose reveals your mood?',
+      sectionLabel: 'Color reading',
+      options: [
+        { k: 'Black', v: "Elegant, mysterious. Behind it there's a passionate person who doesn't show that side to just anyone." },
+        { k: 'White', v: 'Purity, optimism. Clear mind, light vibe.' },
+        { k: 'Red', v: 'Passionate, intense. Vital energy, wants strong emotions.' },
+        { k: 'Blue', v: 'Calm, sincere, loyal. Self-control — like the deep sea.' },
+        { k: 'Green', v: 'Knows what she wants, balanced. A bit traditional and slightly jealous.' },
+        { k: 'Yellow', v: 'Creative, fun, intelligent. Stimulates the mood.' },
+        { k: 'Orange', v: 'Adventurous, warm, confident. Pure stimulation.' },
+        { k: 'Gray', v: 'Stable, tenacious, creative. Color of successful people.' },
+        { k: 'Purple / Violet', v: 'Magical, ambitious, independent. A little mysterious.' }
+      ],
+      picante: 'After reading her color, tell her: "Now your favorite color… ah, that one. That one says something different about who you really are versus who you appear to be. Want to know what? Fair warning — it\'s honest." Creates intrigue, she asks for more.',
+      tip: 'Don\'t recite. Use common sense and always close with "Am I right or am I just making this up?" — invites them to talk about themselves.'
+    }
+  },
+  {
+    type: 'penitencia',
+    isPenitencia: true,
+    es: {
+      typeLabel: 'Penitencias',
+      title: 'El Catálogo',
+      subtitle: 'El corazón del juego. Elige según el momento.',
+      opener: 'Antes de empezar cualquier juego con apuesta, eligen UNA penitencia juntos. Así nadie se siente sorprendido y todos juegan duro.',
+      levels: [
+        {
+          label: 'level1',
+          items: [
+            { k: 'Selfie ridícula', v: 'Una selfie de los cuatro haciendo la cara más fea posible. Quien pierde la publica… o no, depende del valor.' },
+            { k: 'Brindis dramático', v: 'Inventa un brindis exagerado en 10 segundos y obliga a la mesa a hacerlo de pie.' },
+            { k: 'Acento prestado', v: 'Las próximas 3 frases las dices con acento español / argentino / mexicano.' },
+            { k: 'Cuento la villana', v: 'Cuéntanos una historia de 30 segundos donde TÚ eres la villana.' },
+            { k: 'Tip al bartender', v: 'Vas a la barra y le das un cumplido sincero al bartender. Reportas reacción.' },
+            { k: 'Cumplido honesto', v: 'Dile a cada persona de la mesa algo genuino que te guste de ella. Sin sarcasmo.' },
+            { k: 'Karaoke imaginario', v: 'Cantas el coro de la canción que más te delata, sin música. Acapella, en serio.' }
+          ]
+        },
+        {
+          label: 'level2',
+          items: [
+            { k: 'Beso en la mejilla', v: 'Beso en la mejilla a quien tú elijas de la mesa. Tú decides cuánto dura.' },
+            { k: 'Masaje cronometrado', v: '30 segundos de masaje en la mano o el hombro a quien apunte el grupo.' },
+            { k: 'Secreto al oído', v: 'Le susurras al oído de quien ganó tu mayor "ick" actual. Solo a esa persona.' },
+            { k: 'Baile robado', v: 'La siguiente canción la bailas con quien decida el grupo, mínimo 30 segundos.' },
+            { k: 'Confesión tonta', v: 'Cuentas tu vergüenza más reciente. La de verdad, no la versión filtrada.' },
+            { k: 'Stalking inverso', v: 'Pasas tu teléfono y dejas que alguien lea el último mensaje que enviaste hoy.' },
+            { k: 'Mirada de 20 seg', v: 'Mirada fija con quien apunte el grupo, 20 segundos sin reírse ni hablar.' },
+            { k: 'Foto a ciegas', v: 'Le pasas el celular a alguien para que te tome una foto y la pone como tu wallpaper por una hora.' }
+          ]
+        },
+        {
+          label: 'level3',
+          items: [
+            { k: 'Beso al elegido', v: 'Beso en la mejilla a la persona que el grupo decida. Pero esta vez ella elige dónde: mejilla, frente o cuello.' },
+            { k: 'Verdad real', v: 'Responde sin filtro: "¿De los presentes, a quién besarías si tuvieras que besar a alguien?"' },
+            { k: 'Fantasía mínima', v: 'Comparte UNA fantasía que tengas. Tú decides qué tan detallada — pero tiene que ser real.' },
+            { k: 'Body shot suave', v: 'Te tomas el shot pero alguien del grupo te pone sal en la mano y limón en la boca. Sin tocar más.' },
+            { k: 'Mensaje al ex', v: 'Le envías a tu ex un mensaje que el grupo te dicta. Puede ser tierno, gracioso, o caos puro.' },
+            { k: 'Striptease torpe', v: 'Te quitas UNA prenda no esencial (chaqueta, zapato, accesorio) lo más dramáticamente posible.' },
+            { k: 'Última pregunta', v: 'Cualquiera de la mesa te hace UNA pregunta. Cualquiera. Y tú responde con la verdad.' }
+          ]
+        }
+      ],
+      picante: 'La regla de oro: si alguien dice "esa no, otra", se cambia sin drama. La diversión sale de la voluntad, no de la presión. Quien presiona, mata el juego.',
+      tip: 'Antes de la primera ronda, todos votan qué penitencias están "in" y cuáles "out". Eso elimina incomodidad y todos juegan más sueltos.'
+    },
+    en: {
+      typeLabel: 'Forfeits',
+      title: 'The Catalog',
+      subtitle: "The heart of the game. Pick according to the moment.",
+      opener: 'Before starting any game with stakes, you all pick ONE forfeit together. That way no one feels caught off-guard and everyone plays hard.',
+      levels: [
+        {
+          label: 'level1',
+          items: [
+            { k: 'Ugly selfie', v: 'A group selfie with the ugliest face possible. Loser posts it… or not, depending on her boldness.' },
+            { k: 'Dramatic toast', v: 'Invent an over-the-top toast in 10 seconds and force the table to do it standing up.' },
+            { k: 'Borrowed accent', v: 'The next 3 sentences are spoken in a British / Australian / Southern accent.' },
+            { k: "I'm the villain", v: 'Tell us a 30-second story where YOU are the villain.' },
+            { k: 'Bartender tip', v: 'Go to the bar and give the bartender a genuine compliment. Report back.' },
+            { k: 'Honest compliment', v: 'Tell each person at the table something genuine you like about them. No sarcasm.' },
+            { k: 'Imaginary karaoke', v: "Sing the chorus of the song that most exposes you, no music. A cappella, for real." }
+          ]
+        },
+        {
+          label: 'level2',
+          items: [
+            { k: 'Cheek kiss', v: 'A kiss on the cheek to whoever you choose at the table. You decide how long.' },
+            { k: 'Timed massage', v: '30 seconds of hand or shoulder massage to whoever the group points to.' },
+            { k: 'Whispered secret', v: "Whisper to the person who triggers your biggest current 'ick'. Only to that person." },
+            { k: 'Stolen dance', v: 'You dance the next song with whoever the group picks, minimum 30 seconds.' },
+            { k: 'Silly confession', v: "Tell us your most recent embarrassment. The real version, not the filtered one." },
+            { k: 'Reverse stalking', v: "Hand your phone over and let someone read the last message you sent today." },
+            { k: '20-sec stare', v: 'Locked gaze with whoever the group picks, 20 seconds without laughing or speaking.' },
+            { k: 'Blind photo', v: 'Hand your phone to someone, let them take a photo of you, and set it as your wallpaper for an hour.' }
+          ]
+        },
+        {
+          label: 'level3',
+          items: [
+            { k: 'Chosen kiss', v: 'A kiss on the cheek to whoever the group decides. But this time she picks where: cheek, forehead, or neck.' },
+            { k: 'Real truth', v: 'Answer with no filter: "Out of everyone here, who would you kiss if you had to kiss someone?"' },
+            { k: 'Minimal fantasy', v: 'Share ONE fantasy you have. You decide how detailed — but it has to be real.' },
+            { k: 'Soft body shot', v: "Take the shot but someone from the group puts salt on your hand and lime in your mouth. No more touching." },
+            { k: 'Text the ex', v: "Send your ex a message the group dictates. Could be sweet, funny, or pure chaos." },
+            { k: 'Clumsy striptease', v: "Remove ONE non-essential item (jacket, shoe, accessory) as dramatically as possible." },
+            { k: 'The final question', v: 'Anyone at the table asks you ONE question. Anything. You answer with the truth.' }
+          ]
+        }
+      ],
+      picante: 'The golden rule: if anyone says "not that one, another one", you switch with no drama. Fun comes from willingness, not pressure. Whoever pressures kills the game.',
+      tip: 'Before the first round, everyone votes which forfeits are "in" and which are "out". That removes awkwardness and everyone plays looser.'
+    }
+  },
+  {
+    type: 'juego',
+    es: {
+      typeLabel: 'Juego central',
+      title: 'Cinco Preguntas',
+      subtitle: 'El truco. Penitencia al perdedor.',
+      opener: 'Te propongo un juego. Cinco preguntas. Tienes que responder TODAS con mentira. Si lo logras, te invito el próximo trago. Si fallas una, penitencia.',
+      sectionLabel: 'Las cinco preguntas',
+      steps: [
+        { n: '1', text: '"¿Cómo te llamas?" (mentira fácil)' },
+        { n: '2', text: '"¿Dónde vives?" (en la luna, etc.)' },
+        { n: '3', text: '"¿Qué idioma hablas?"' },
+        { n: '4', text: '"¿Qué estás tomando?"' },
+        { n: '5', text: '<strong>LA TRAMPA:</strong> "¿Ya habías jugado este juego antes?" — cuando diga "no" honestamente, ganaste.' }
+      ],
+      picante: 'Cara de triunfo, sonrisa lateral: "Gané. Penitencia." 😏 La calibración es todo — si se ríe, cobras suave; si se la juega, cobras la elegida.',
+      tip: 'Tu amigo juega con una mientras tú con la otra, o se turnan. Funciona uno-a-uno. La penitencia ya fue elegida del catálogo (Carta 03).'
+    },
+    en: {
+      typeLabel: 'Main game',
+      title: 'Five Questions',
+      subtitle: 'The trick. Forfeit for the loser.',
+      opener: "Here's a game. Five questions. You have to answer ALL of them with a lie. If you pull it off, I buy the next drink. If you slip up once, forfeit.",
+      sectionLabel: 'The five questions',
+      steps: [
+        { n: '1', text: '"What\'s your name?" (easy lie)' },
+        { n: '2', text: '"Where do you live?" (on the moon, etc.)' },
+        { n: '3', text: '"What language do you speak?"' },
+        { n: '4', text: '"What are you drinking?"' },
+        { n: '5', text: '<strong>THE TRAP:</strong> "Have you played this game before?" — when she says "no" honestly, you win.' }
+      ],
+      picante: 'Triumphant face, side smile: "I won. Forfeit time." 😏 Calibration is everything — if she laughs, collect gently; if she\'s playing hard, collect the chosen one.',
+      tip: 'Your friend plays with one while you play with the other, or take turns. Forfeit was already picked from the catalog (Card 03).'
+    }
+  },
+  {
+    type: 'kino',
+    es: {
+      typeLabel: 'Contacto físico',
+      title: 'Test de Borrachera',
+      subtitle: 'Cuando ya hay risas y confianza.',
+      opener: 'Espera, espera… creo que ya estás un poquito tomada. Déjame hacerte el control de alcoholemia, dame la mano.',
+      steps: [
+        { n: '1', text: 'Tómale el antebrazo con suavidad. <strong>Mírala a los ojos.</strong>' },
+        { n: '2', text: '"Cuando uno bebe pierde tacto. Te voy a escribir una palabra con el dedo, adivina cuál es."' },
+        { n: '3', text: 'Escribe <strong>letra por letra</strong>, despacio. Primera palabra neutra: HOLA o su nombre.' },
+        { n: '4', text: 'Segunda palabra subes el tono: <strong>BESO</strong> o <strong>PELIGRO</strong>. Mírala fijo mientras escribes.' }
+      ],
+      picante: 'Cambia los roles: "Tu turno. Escríbeme una a mí, lo que tú quieras, pero te miro a los ojos para ver si mientes." Ella te toca a ti — complicidad física establecida.',
+      tip: 'Esta es la carta de tensión bonita. Velocidad lenta, contacto suave, mirada sostenida. Si se incomoda, suéltale la mano con humor: "ok ok, prueba terminada".'
+    },
+    en: {
+      typeLabel: 'Physical contact',
+      title: 'Tipsy Test',
+      subtitle: 'When laughter and trust are already there.',
+      opener: "Wait, wait… I think you're a little tipsy. Let me run a sobriety test on you, give me your hand.",
+      steps: [
+        { n: '1', text: 'Take her forearm gently. <strong>Lock eyes with her.</strong>' },
+        { n: '2', text: '"When you drink, you lose touch sensitivity. I\'m going to write a word on your arm with my finger — guess what it is."' },
+        { n: '3', text: 'Write <strong>letter by letter</strong>, slowly. First word neutral: HELLO or her name.' },
+        { n: '4', text: 'Second word raises the heat: <strong>KISS</strong> or <strong>DANGER</strong>. Hold her gaze while writing.' }
+      ],
+      picante: 'Switch roles: "Your turn. Write one on me, whatever you want, but I\'m watching your eyes to see if you lie." She touches you — physical chemistry established.',
+      tip: 'This is the beautiful-tension card. Slow speed, soft touch, held gaze. If she gets uncomfortable, release her hand with humor: "okay okay, test over."'
+    }
+  },
+  {
+    type: 'juego',
+    es: {
+      typeLabel: 'Caos divertido',
+      title: 'Dos Verdades, un Caos',
+      subtitle: 'Para rotar entre los cuatro.',
+      opener: 'Cada quien dice dos verdades raras de sí mismo y una mentira. El resto adivina cuál es la mentira. El que falla, penitencia del catálogo.',
+      sectionLabel: 'Verdades buenas para arrancar',
+      steps: [
+        { n: '1', text: '"La última mentira blanca que dije hoy fue…"' },
+        { n: '2', text: '"La canción que no quiero que sepan que me sé entera es…"' },
+        { n: '3', text: '"Mi red flag que yo misma reconozco es…"' },
+        { n: '4', text: '"Lo más ridículo que hice en una primera cita fue…"' },
+        { n: '5', text: '"Mi bandera roja favorita en alguien es…" (la mala que igual te atrae)' }
+      ],
+      picante: 'Si una se la juega y comparte algo bueno, devuélvele con algo tuyo igual de revelador. La reciprocidad sube el nivel sin presión.',
+      tip: 'Tú y tu amigo van primero, marcan el tono. Si arrancan ustedes con honestidad divertida, ellas siguen.'
+    },
+    en: {
+      typeLabel: 'Fun chaos',
+      title: 'Two Truths, One Chaos',
+      subtitle: 'To rotate between the four of you.',
+      opener: 'Everyone says two weird truths about themselves and one lie. The rest guess which is the lie. Whoever guesses wrong does a forfeit from the catalog.',
+      sectionLabel: 'Good truths to start with',
+      steps: [
+        { n: '1', text: '"The last white lie I told today was…"' },
+        { n: '2', text: '"The song I don\'t want anyone to know I know by heart is…"' },
+        { n: '3', text: '"The red flag I recognize in myself is…"' },
+        { n: '4', text: '"The most ridiculous thing I\'ve done on a first date was…"' },
+        { n: '5', text: '"My favorite red flag in someone else is…" (the bad one you\'re still drawn to)' }
+      ],
+      picante: 'If one of them goes for it and shares something good, match her with something equally revealing of your own. Reciprocity raises the level without pressure.',
+      tip: 'You and your friend go first, set the tone. If you open with playful honesty, they follow.'
+    }
+  },
+  {
+    type: 'extra',
+    es: {
+      typeLabel: 'El puente',
+      title: 'Cambiar de Lugar',
+      subtitle: 'Si la cosa fluye, mueve el escenario.',
+      opener: '"Oigan, este lugar está bueno pero conozco uno aquí cerca con mejor música. ¿Se animan?"',
+      sectionLabel: 'Cómo proponerlo',
+      steps: [
+        { n: '1', text: '<strong>Ten un sitio en mente</strong> antes de proponer. Si dudas, pierdes.' },
+        { n: '2', text: '<strong>No preguntes "¿quieren?"</strong>, di "vamos". Asume el sí, déjales el no fácil.' },
+        { n: '3', text: '<strong>Cierra rápido:</strong> "Yo pago la cuenta acá, ustedes la primera ronda allá. Justo." Marco lúdico.' },
+        { n: '4', text: 'Si una duda, mira a su amiga: "Tú la convences, eres la líder del grupo." Funciona porque las honra.' }
+      ],
+      picante: 'Si dicen que sí pero con dudas, mete pequeño compromiso: "Solo una hora, si está aburrido las traigo de vuelta acá, palabra." Reduce fricción.',
+      tip: 'Esta carta no es de juego, es estratégica. Léela mentalmente cuando sientas que la mesa ya dio lo suyo.'
+    },
+    en: {
+      typeLabel: 'The bridge',
+      title: 'Change Venues',
+      subtitle: 'If things are flowing, move the scene.',
+      opener: '"Hey, this place is cool but I know one nearby with better music. You in?"',
+      sectionLabel: 'How to propose it',
+      steps: [
+        { n: '1', text: '<strong>Have a place in mind</strong> before suggesting. If you hesitate, you lose.' },
+        { n: '2', text: '<strong>Don\'t ask "do you want to?"</strong> — say "let\'s go." Assume yes, let them give the easy no.' },
+        { n: '3', text: '<strong>Close fast:</strong> "I\'ll get the tab here, you guys get the first round there. Fair deal." Playful framing.' },
+        { n: '4', text: 'If one hesitates, look at her friend: "You convince her, you\'re the group leader." Works because it honors them.' }
+      ],
+      picante: 'If they say yes but with doubt, add a small commitment: "Just one hour — if it\'s boring I bring you back here, my word." Reduces friction.',
+      tip: "This card isn't a game, it's strategic. Read it mentally when you feel the table has given what it had to give."
+    }
+  }
+];
+
+let currentLang = 'es';
+let currentIndex = 0;
+
+const stage = document.getElementById('stage');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const dotsContainer = document.getElementById('dots');
+const progressText = document.getElementById('progressText');
+const eyebrow = document.getElementById('eyebrow');
+const mainTitle = document.getElementById('mainTitle');
+
+cards.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  dot.addEventListener('click', () => goTo(i));
+  dotsContainer.appendChild(dot);
+});
+
+function updateHeader() {
+  eyebrow.textContent = i18n[currentLang].eyebrow;
+  mainTitle.innerHTML = i18n[currentLang].title;
+}
+
+function renderCard(card) {
+  const c = card[currentLang];
+  const labels = i18n[currentLang];
+  
+  let html = `
+    <div class="card-meta">
+      <div class="card-number">N.º ${String(cards.indexOf(card) + 1).padStart(2, '0')}</div>
+      <div class="card-type type-${card.type}">${c.typeLabel}</div>
+    </div>
+    <h2 class="card-title">${c.title}</h2>
+    <p class="card-subtitle">${c.subtitle}</p>
+    <div class="card-body">
+  `;
+
+  if (c.opener) {
+    html += `<div class="opener">${c.opener}</div>`;
+  }
+
+  if (c.sectionLabel) {
+    html += `<div class="section-label">${c.sectionLabel}</div>`;
+  }
+
+  if (c.options) {
+    html += `<div class="options">`;
+    c.options.forEach(opt => {
+      html += `<div class="option"><strong>${opt.k}</strong>${opt.v}</div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Renderizado especial para la carta de penitencias por niveles
+  if (c.levels) {
+    c.levels.forEach((level, idx) => {
+      const lvlNum = idx + 1;
+      html += `<div class="level-label level-${lvlNum}"><span class="dot-level"></span>${labels[level.label]}</div>`;
+      html += `<div class="options">`;
+      level.items.forEach(item => {
+        html += `<div class="option lvl-${lvlNum}"><strong>${item.k}</strong>${item.v}</div>`;
+      });
+      html += `</div>`;
+    });
+  }
+
+  if (c.sectionLabel2) {
+    html += `<div class="section-label">${c.sectionLabel2}</div>`;
+  }
+
+  if (c.steps) {
+    c.steps.forEach(step => {
+      html += `<div class="step"><div class="step-num">${step.n}</div><div class="step-text">${step.text}</div></div>`;
+    });
+  }
+
+  if (c.picante) {
+    html += `<div class="picante"><div class="picante-label">${labels.picanteLabel}</div><div class="picante-text">${c.picante}</div></div>`;
+  }
+
+  if (c.tip) {
+    html += `<div class="tip" data-label="${labels.tipLabel}">${c.tip}</div>`;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+function showCard(index, direction = 'none') {
+  const oldCard = stage.querySelector('.card');
+  
+  const newCard = document.createElement('div');
+  newCard.className = 'card swipe-in';
+  newCard.innerHTML = renderCard(cards[index]);
+  
+  if (oldCard) {
+    if (direction === 'next') {
+      oldCard.classList.add('swipe-out-left');
+    } else if (direction === 'prev') {
+      oldCard.classList.add('swipe-out-right');
+    } else {
+      oldCard.style.opacity = '0';
+    }
+    setTimeout(() => oldCard.remove(), 400);
+  }
+  
+  stage.appendChild(newCard);
+  
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('active', i === index);
+  });
+  progressText.textContent = `${String(index + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === cards.length - 1;
+}
+
+function goTo(index) {
+  if (index < 0 || index >= cards.length || index === currentIndex) return;
+  const direction = index > currentIndex ? 'next' : 'prev';
+  currentIndex = index;
+  showCard(index, direction);
+}
+
+function switchLang(lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang;
+  updateHeader();
+  showCard(currentIndex, 'none');
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchLang(btn.dataset.lang));
+});
+
+prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+stage.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+stage.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+}, { passive: true });
+
+function handleSwipe() {
+  const diff = touchStartX - touchEndX;
+  if (Math.abs(diff) < 50) return;
+  if (diff > 0) goTo(currentIndex + 1);
+  else goTo(currentIndex - 1);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') goTo(currentIndex + 1);
+  if (e.key === 'ArrowLeft') goTo(currentIndex - 1);
+});
+
+updateHeader();
+showCard(0);
+</script>
+
+</body>
+</html>
